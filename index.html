@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Bảng Lọc Cổ Phiếu · Fialda Screener</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="board">
+
+  <!-- Ticker / market pulse strip -->
+  <div class="pulse" id="pulse">
+    <div class="pulse-item pulse-title">NHỊP THỊ TRƯỜNG</div>
+    <div class="pulse-item" id="pulse-total"><span class="pulse-n">–</span><span class="pulse-l">mã</span></div>
+    <div class="pulse-item pulse-up" id="pulse-up"><span class="pulse-n">–</span><span class="pulse-l">tăng</span></div>
+    <div class="pulse-item pulse-down" id="pulse-down"><span class="pulse-n">–</span><span class="pulse-l">giảm</span></div>
+    <div class="pulse-item pulse-ref" id="pulse-ref"><span class="pulse-n">–</span><span class="pulse-l">tham chiếu</span></div>
+    <div class="pulse-item pulse-time" id="pulse-time">Chưa tải dữ liệu</div>
+  </div>
+
+  <header class="top">
+    <div class="brand">
+      <span class="brand-mark">FW</span>
+      <div class="brand-text">
+        <h1>Bảng Lọc Cổ Phiếu</h1>
+        <p>Dữ liệu trực tiếp từ Fialda · HSX / HNX / UPCOM</p>
+      </div>
+    </div>
+    <button class="btn btn-ghost" id="btn-settings">⚙ Thiết lập token</button>
+  </header>
+
+  <main class="layout">
+
+    <!-- Left rail: fetch controls + dynamic column filters -->
+    <aside class="rail">
+      <section class="card">
+        <h2>Nguồn dữ liệu</h2>
+        <label class="field">
+          <span>Sàn giao dịch</span>
+          <div class="chip-row">
+            <label class="chip"><input type="checkbox" value="HSX" checked> HSX</label>
+            <label class="chip"><input type="checkbox" value="HNX" checked> HNX</label>
+            <label class="chip"><input type="checkbox" value="UPCOM" checked> UPCOM</label>
+          </div>
+        </label>
+        <button class="btn btn-primary" id="btn-fetch">Tải dữ liệu</button>
+        <p class="hint" id="fetch-status">Chưa tải. Nhập token ở mục Thiết lập trước khi tải.</p>
+      </section>
+
+      <section class="card">
+        <h2>Tìm kiếm</h2>
+        <input class="input" id="search-box" type="text" placeholder="Tìm theo mã (VD: HPG, VNM...)">
+      </section>
+
+      <section class="card" id="column-filters-card" hidden>
+        <h2>Lọc theo cột</h2>
+        <p class="hint">Nhập khoảng giá trị (min / max) cho các cột số. Để trống nếu không lọc.</p>
+        <div id="column-filters"></div>
+      </section>
+
+      <section class="card">
+        <h2>Xuất dữ liệu</h2>
+        <button class="btn btn-ghost btn-block" id="btn-export">⬇ Xuất CSV (kết quả đang lọc)</button>
+      </section>
+    </aside>
+
+    <!-- Main table -->
+    <section class="main">
+      <div class="table-wrap">
+        <table id="data-table">
+          <thead id="table-head"></thead>
+          <tbody id="table-body">
+            <tr><td class="empty-cell">Chưa có dữ liệu. Nhấn "Tải dữ liệu" ở bên trái.</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="table-footer">
+        <span id="row-count">0 dòng</span>
+      </div>
+    </section>
+
+  </main>
+
+</div>
+
+<!-- Settings modal -->
+<div class="modal-backdrop" id="modal-backdrop" hidden>
+  <div class="modal">
+    <h2>Thiết lập token API</h2>
+    <p class="hint">
+      Các token này lấy từ tab <b>Network</b> trong DevTools trình duyệt khi bạn đăng nhập
+      <a href="https://fwt.fialda.com" target="_blank" rel="noopener">fwt.fialda.com</a> và mở request
+      <code>GetDataByFilter</code>. Token hết hạn theo phiên đăng nhập — khi API báo lỗi 401, hãy lấy lại token mới.
+      Token được lưu <b>chỉ trên trình duyệt của bạn</b> (localStorage), không gửi đi đâu khác ngoài API Fialda.
+    </p>
+    <label class="field">
+      <span>appid</span>
+      <input class="input" id="tok-appid" type="text" placeholder="F7335346-0CB8-49A1-B9CB-A59504CBEF14">
+    </label>
+    <label class="field">
+      <span>authorizations</span>
+      <input class="input" id="tok-auth" type="text" placeholder="74fd155c-50d0-421f-b6f7-bbbe91bdcdec">
+    </label>
+    <label class="field">
+      <span>sa</span>
+      <input class="input" id="tok-sa" type="text" placeholder="017305183666536242475">
+    </label>
+    <div class="modal-actions">
+      <button class="btn btn-ghost" id="btn-modal-cancel">Đóng</button>
+      <button class="btn btn-primary" id="btn-modal-save">Lưu token</button>
+    </div>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
