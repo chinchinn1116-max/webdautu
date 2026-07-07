@@ -26,6 +26,11 @@ function saveTokens(tokens) {
 
 let tokens = loadTokens();
 
+// Gán token mặc định (có thể thay qua modal)
+if (!tokens.appid) tokens.appid = "F7335346-0CB8-49A1-B9CB-A59504CBEF14";
+if (!tokens.auth) tokens.auth = "74fd155c-50d0-421f-b6f7-bbbe91bdcdec";
+if (!tokens.sa) tokens.sa = "242476528646017305183";
+
 // ---------- state ----------
 let rawRows = [];      // full dataset as returned by API, flattened to array of objects
 let columns = [];      // column keys, in display order
